@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ATMOS — Live Weather Telemetry</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ============ HEADER ============ -->
+  <header>
+    <div class="brand">
+      <span class="dot"></span>
+      <div>
+        <h1>ATMOS</h1>
+        <span class="sub">LIVE WEATHER TELEMETRY · OPEN-METEO FEED</span>
+      </div>
+    </div>
+    <div id="clock">LOCAL TIME<br><strong id="clock-value">--:--:--</strong></div>
+  </header>
+
+  <!-- ============ SEARCH ============ -->
+  <form id="search-form">
+    <input
+      id="city-input"
+      type="text"
+      placeholder="Enter a city — e.g. Agra, Tokyo, Nairobi..."
+      autocomplete="off"
+    />
+    <button id="search-btn" type="submit">TRACK</button>
+  </form>
+
+  <!-- ============ ERROR / STATUS BANNER ============ -->
+  <div id="status-banner">
+    <span class="icon">⚠</span>
+    <span id="status-text"></span>
+  </div>
+
+  <!-- ============ MAIN CONSOLE ============ -->
+  <div class="console">
+
+    <!-- Skeleton loader shown while a request is in flight -->
+    <div class="skeleton" id="skeleton">
+      <div class="console-top">
+        <div>
+          <div class="sk-block sk-title"></div>
+          <div class="sk-block sk-sub"></div>
+        </div>
+        <div class="sk-block" style="width:90px;height:14px;"></div>
+      </div>
+      <div class="sk-block sk-temp"></div>
+      <div class="sk-grid">
+        <div class="sk-block sk-cell"></div>
+        <div class="sk-block sk-cell"></div>
+        <div class="sk-block sk-cell"></div>
+        <div class="sk-block sk-cell"></div>
+      </div>
+      <div class="sk-hours">
+        <div class="sk-block sk-hour"></div>
+        <div class="sk-block sk-hour"></div>
+        <div class="sk-block sk-hour"></div>
+        <div class="sk-block sk-hour"></div>
+        <div class="sk-block sk-hour"></div>
+        <div class="sk-block sk-hour"></div>
+      </div>
+    </div>
+
+    <!-- Empty state, shown before the first search -->
+    <div class="empty-state" id="empty-state">
+      <div class="big">No feed selected</div>
+      Search a city above to open a live telemetry stream.<br>
+      Data refreshes automatically every 60 seconds.
+    </div>
+
+    <!-- Real content, injected by renderWeather() -->
+    <div id="content" style="display:none;">
+      <div class="console-top">
+        <div class="location-block">
+          <h2 id="loc-name">—</h2>
+          <div class="meta" id="loc-meta">—</div>
+        </div>
+        <div class="sync-tag">
+          LAST SYNC<br>
+          <span id="sync-time" class="live">--:--:--</span>
+        </div>
+      </div>
+
+      <div class="temp-stage">
+        <div class="radar-ring r1"></div>
+        <div class="radar-ring r2"></div>
+        <div class="radar-ring r3"></div>
+        <div class="big-temp">
+          <span id="temp-value">--</span><span class="unit" id="unit-toggle" title="Click to switch °C/°F">°C</span>
+        </div>
+      </div>
+      <div class="condition-label" id="condition-label">—</div>
+
+      <div class="readout-grid">
+        <div class="readout-cell">
+          <div class="label">Feels Like</div>
+          <div class="value" id="feels-like">—</div>
+        </div>
+        <div class="readout-cell">
+          <div class="label">Humidity</div>
+          <div class="value" id="humidity">—</div>
+        </div>
+        <div class="readout-cell">
+          <div class="label">Wind Speed</div>
+          <div class="value" id="wind">—</div>
+        </div>
+        <div class="readout-cell">
+          <div class="label">Precip. Chance</div>
+          <div class="value" id="precip">—</div>
+        </div>
+      </div>
+
+      <div class="hourly-strip" id="hourly-strip"></div>
+    </div>
+  </div>
+
+  <footer>
+    ATMOS console · data via open-meteo.com (no API key required) · auto-refresh: 60s
+  </footer>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
